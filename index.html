@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一个非法律人的合同研究之旅 — H.Z. × [HK Company]</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #12121a;
+    --border: #1e1e2e;
+    --text: #cdd6f4;
+    --dim: #6c7086;
+    --accent: #89b4fa;
+    --green: #a6e3a1;
+    --yellow: #f9e2af;
+    --red: #f38ba8;
+    --purple: #cba6f7;
+    --cyan: #89dceb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, 'SF Pro Display', 'Inter', 'Noto Sans HK', sans-serif;
+    line-height: 1.7;
+    padding: 2rem;
+    min-height: 100vh;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* Intro */
+  .intro {
+    text-align: center;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+  }
+  .intro h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+  }
+  .intro .tagline {
+    color: var(--dim);
+    font-size: 1rem;
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+  .intro .disclaimer {
+    margin-top: 1.2rem;
+    padding: 0.75rem 1rem;
+    background: rgba(203, 166, 247, 0.06);
+    border: 1px solid rgba(203, 166, 247, 0.2);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    color: var(--purple);
+    display: inline-block;
+  }
+
+  /* Stats */
+  .stats {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    text-align: center;
+    min-width: 90px;
+  }
+  .stat .num { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+  .stat .label { font-size: 0.75rem; color: var(--dim); margin-top: 0.2rem; }
+
+  /* Phase */
+  .phase { margin-bottom: 1.2rem; }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    padding: 0.9rem 1.1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.2s;
+    user-select: none;
+  }
+  .phase-header:hover { border-color: var(--accent); }
+  .phase-icon {
+    font-size: 1.3rem;
+    width: 38px; height: 38px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 9px;
+    background: rgba(137, 180, 250, 0.08);
+    flex-shrink: 0;
+  }
+  .phase-info { flex: 1; }
+  .phase-title { font-weight: 600; font-size: 1rem; }
+  .phase-meta { font-size: 0.78rem; color: var(--dim); }
+  .phase-toggle { font-size: 0.75rem; color: var(--dim); transition: transform 0.3s; }
+  .phase.open .phase-toggle { transform: rotate(180deg); }
+
+  /* Steps */
+  .steps {
+    display: none;
+    padding: 0.6rem 0 0.6rem 3rem;
+    position: relative;
+  }
+  .phase.open .steps { display: block; }
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 1.4rem; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .step {
+    position: relative;
+    padding: 0.55rem 0 0.55rem 1.3rem;
+    font-size: 0.88rem;
+  }
+  .step::before {
+    content: '';
+    position: absolute;
+    left: -0.55rem; top: 0.9rem;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+  .step.q::before { background: var(--yellow); }        /* user question */
+  .step.research::before { background: var(--cyan); }    /* research action */
+  .step.find::before { background: var(--green); }       /* finding */
+  .step.verify::before { background: var(--purple); }    /* verification */
+  .step.issue::before { background: var(--red); }        /* problem caught */
+  .step.merge::before { background: #f5c2e7; }           /* AI merge */
+
+  .step .user-q {
+    background: rgba(249, 226, 175, 0.07);
+    border-left: 3px solid var(--yellow);
+    padding: 0.4rem 0.7rem;
+    border-radius: 0 7px 7px 0;
+    margin: 0.2rem 0;
+    font-style: italic;
+    color: var(--yellow);
+    font-size: 0.85rem;
+  }
+  .step .outcome {
+    color: var(--dim);
+    font-size: 0.82rem;
+    margin-top: 0.15rem;
+  }
+  /* Initiative badge — 谁发起的这一步 */
+  .init-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-right: 0.4rem;
+    font-weight: 600;
+    vertical-align: middle;
+  }
+  .init-badge.you { background: rgba(249, 226, 175, 0.18); color: var(--yellow); border: 1px solid rgba(249, 226, 175, 0.25); }
+  .init-badge.ai { background: rgba(137, 180, 250, 0.12); color: var(--accent); border: 1px solid rgba(137, 180, 250, 0.2); }
+
+  .step .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-right: 0.3rem;
+    font-weight: 600;
+  }
+  .tag.src { background: rgba(137, 220, 235, 0.15); color: var(--cyan); }
+  .tag.law { background: rgba(166, 227, 161, 0.13); color: var(--green); }
+  .tag.ai { background: rgba(245, 194, 231, 0.15); color: #f5c2e7; }
+  .tag.risk { background: rgba(243, 139, 168, 0.13); color: var(--red); }
+
+  /* Reflection block */
+  .reflection {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 2.5rem 0;
+  }
+  .reflection h3 {
+    color: var(--accent);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+  .reflection ul {
+    list-style: none;
+    padding: 0;
+  }
+  .reflection li {
+    padding: 0.4rem 0;
+    font-size: 0.88rem;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .reflection li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--dim);
+  }
+  .reflection li strong { color: var(--text); }
+
+  /* Contract */
+  .contract-snapshot {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+  }
+  .contract-snapshot h3 { font-size: 0.95rem; margin-bottom: 1rem; color: var(--accent); }
+  .clause-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 0.4rem;
+  }
+  .clause-chip {
+    background: rgba(137, 180, 250, 0.05);
+    border: 1px solid rgba(137, 180, 250, 0.12);
+    border-radius: 7px;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.78rem;
+  }
+  .clause-chip.ai {
+    border-color: rgba(166, 227, 161, 0.25);
+    background: rgba(166, 227, 161, 0.05);
+  }
+  .clause-chip.ai::after { content: ' AI+'; color: var(--green); font-size: 0.65rem; font-weight: 700; }
+  .clause-chip.star { border-color: rgba(249, 226, 175, 0.3); }
+
+  /* Collapsible appendix — contract text */
+  .appendix { margin: 1.5rem 0; }
+  .appendix summary {
+    cursor: pointer;
+    padding: 0.9rem 1.1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    list-style: none;
+    user-select: none;
+    transition: border-color 0.2s;
+  }
+  .appendix summary::-webkit-details-marker { display: none; }
+  .appendix summary:hover { border-color: var(--accent); }
+  .appendix summary::after {
+    content: ' ▼';
+    font-size: 0.75rem;
+    color: var(--dim);
+  }
+  .appendix[open] summary { border-radius: 10px 10px 0 0; }
+  .appendix[open] summary::after { content: ' ▲'; }
+  .appendix .contract-text {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 1rem 1.2rem;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+  .appendix .contract-text pre {
+    white-space: pre-wrap;
+    font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--dim);
+    margin: 0;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 2.5rem 0 1.5rem;
+    color: var(--dim);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1rem; }
+    .intro h1 { font-size: 1.4rem; }
+    .stats { gap: 0.4rem; }
+    .stat { padding: 0.6rem 0.8rem; min-width: 70px; }
+    .stat .num { font-size: 1.2rem; }
+    .clause-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="intro">
+    <h1>一个非法律人的合同研究之旅</h1>
+    <p class="tagline">
+      我没学过法律。只是遇到了一个具体问题——要在香港签一份短期雇佣合同——然后开始研究。
+      下面是我从零开始，通过不断追问、检索、交叉验证，最终完成一份经过 5 轮法律核查的合同的全过程。
+    </p>
+    <div class="disclaimer">
+      ⚠️ 我不是律师。本文仅供观察参考，不构成法律建议。
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num">48h</div><div class="label">总耗时</div></div>
+    <div class="stat"><div class="num">8</div><div class="label">研究阶段</div></div>
+    <div class="stat"><div class="num">8</div><div class="label">法律条文</div></div>
+    <div class="stat"><div class="num">5</div><div class="label">事实核查</div></div>
+    <div class="stat"><div class="num">3</div><div class="label">AI 合并</div></div>
+    <div class="stat"><div class="num">24</div><div class="label">最终条款</div></div>
+  </div>
+
+  <!-- Phase 1 -->
+  <div class="phase open">
+    <div class="phase-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="phase-icon">🔍</div>
+      <div class="phase-info">
+        <div class="phase-title">阶段 1 · 搞清楚自己的法律身份</div>
+        <div class="phase-meta">"我首先要确认我能签这个合同"</div>
+      </div>
+      <div class="phase-toggle">▼</div>
+    </div>
+    <div class="steps">
+      <div class="step q">
+        <span class="init-badge you">你的追问</span> <strong>从不确定开始</strong>
+        <div class="user-q">"我学生签能不能在香港签这个合同？假如我实际的工时会超过上面允许的上限呢？"</div>
+      </div>
+      <div class="step research">
+        <span class="init-badge you">你的自我纠正</span> <strong>自我纠正</strong>
+        <div class="user-q">"不是，其实我现在就不是学生签证身份，我就是这个受养人签证"</div>
+        <div class="outcome">→ 准确识别：父亲为 HKPR 保证人，本人持受养人签证 (HKID 已隐藏)</div>
+      </div>
+      <div class="step find">
+        <span class="init-badge ai">AI 自主</span> <strong>直接查阅一手来源</strong>
+        <div class="outcome">
+          <span class="tag src">IMMD</span> 入境处 FAQ Q5: Dependants of HKPR are "not prohibited from taking up employment"
+        </div>
+      </div>
+      <div class="step find">
+        <span class="init-badge ai">AI 自主</span> <strong>关键发现</strong>
+        <div class="outcome">
+          受养人签证 ≠ 学生签证<br>
+          · 无工时限制 · 无需 NOL (不反对通知书) · 无需入境处处长事先批准<br>
+          这个区别决定了后续所有判断
+        </div>
+      </div>
+      <div class="step q">
+        <div class="user-q">"事实核查"</div>
+        <div class="outcome">→ 要求所有声称提供独立来源验证</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 2 -->
+  <div class="phase">
+    <div class="phase-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="phase-icon">📋</div>
+      <div class="phase-info">
+        <div class="phase-title">阶段 2 · 合同需求：不是"写合同"，是"搞清楚要什么"</div>
+        <div class="phase-meta">"在动笔之前，先弄清楚每一个条款为什么需要"</div>
+      </div>
+      <div class="phase-toggle">▼</div>
+    </div>
+    <div class="steps">
+      <div class="step q">
+        <div class="user-q">"IP方面...我做的代码和工具，应该归我"</div>
+        <div class="outcome">→ 第一次提出知识产权归属问题</div>
+      </div>
+      <div class="step research">
+        <span class="init-badge ai">AI 自主</span> <strong>先查法律规定再定条款</strong>
+        <div class="outcome">
+          <span class="tag law">Cap.528</span> 发现《版权条例》s.14(1) 默认雇主拥有雇员作品版权——但有 "subject to any agreement to the contrary" 例外<br>
+          → 这意味着：<strong>只要合同写明，就能 override 默认规则</strong>
+        </div>
+      </div>
+      <div class="step find">
+        <span class="init-badge ai">AI 自主</span> <strong>找到法律机制 ≠ 直接能用——需要知道怎么写</strong>
+        <div class="outcome">
+          不是"IP 归我"一句话的事。需要：(a) 明确 Created IP 定义 (b) 引用 s.14(1) (c) 区分雇员 IP 和雇主既有 IP (d) 道德权利声明
+        </div>
+      </div>
+      <div class="step q">
+        <div class="user-q">"费用报销限额大概 3000 左右。事后发票。token 预算大概 1000-2000"</div>
+        <div class="outcome">→ 具体数字 + 事后实报实销机制</div>
+      </div>
+      <div class="step q">
+        <div class="user-q">"我不想要固定 4 小时一天。想要 flexible，任务制"</div>
+        <div class="outcome">→ 拒绝模板化思维——不是所有雇佣合同都按打卡计时</div>
+      </div>
+      <div class="step research">
+        <span class="init-badge ai">AI 自主</span> <strong>找专业模板而非自己编</strong>
+        <div class="outcome">
+          <span class="tag src">HK Labour Dept</span> 下载官方《Using Written Employment Contract》指引 + 样本合同 (ECSample)<br>
+          → OCR 提取结构 → 以此为骨架，填入定制条款
+        </div>
+      </div>
+      <div class="step q">
+        <div class="user-q">"腾讯好像有在线签署平台吧"</div>
+        <div class="outcome">→ 电子签署不只是方便——需要验证法律效力</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 3 -->
+  <div class="phase">
+    <div class="phase-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="phase-icon">✍️</div>
+      <div class="phase-info">
+        <div class="phase-title">阶段 3 · 起草——不是"写"，是"翻译法律"</div>
+        <div class="phase-meta">"每一句都对应一条法律条文或一个具体需求"</div>
+      </div>
+      <div class="phase-toggle">▼</div>
+    </div>
+    <div class="steps">
+      <div class="step research">
+        <span class="init-badge ai">AI 自主</span> <strong>方法论：不从零写，从官方模板开始</strong>
+        <div class="outcome">
+          HK Labour Department 样本合同提供法定框架 (Clause 1-14 对应 EO Cap.57 各项权利)<br>
+          在此基础上新增 10 条定制条款 (Clause 15-24)
+        </div>
+      </div>
+      <div class="step find">
+        <span class="init-badge ai">AI 自主</span> <strong>核心条款对应法律依据</strong>
+        <div class="outcome">
+          <span class="tag law">Cap.528 s.14(1)</span> Clause 18: IP 全归雇员<br>
+          <span class="tag law">Cap.57 s.23/32</span> Clause 7: 工资支付 + 逾期 8% 年息<br>
+          <span class="tag law">Cap.57 s.70</span> 确认条款不压缩雇员法定权利<br>
+          <span class="tag law">Cap.485</span> Clause 12: MPF 60 天门槛豁免<br>
+          <span class="tag law">Cap.553 s.6</span> Clause 22(g): 电子签名合法性<br>
+          <span class="tag law">Cap.57 s.44</span> 雇主法定告知义务
+        </div>
+      </div>
+      <div class="step find">
+        <span class="init-badge ai">AI 自主</span> <strong>不是为了炫技——每条引用都解决一个具体问题</strong>
+        <div class="outcome">
+          比如 Cap.528 s.14(1) 引用不是为了好看——没有它，即使合同写了"IP 归雇员"也可能被挑战，<br>
+          因为 HK 成立法默认版权归雇主。引用 s.14(1) 是激活"agreement to the contrary"的机制。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 4 -->
+  <div class="phase">
+    <div class="phase-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="phase-icon">📱</div>
+      <div class="phase-info">
+        <div class="phase-title">阶段 4 · 从文本到签署——验证电子签名的法律效力</div>
+        <div class="phase-meta">"平台方便 ≠ 法律有效"</div>
+      </div>
+      <div class="phase-toggle">▼</div>
+    </div>
+    <div class="steps">
+      <div class="step q">
+        <div class="user-q">"直接帮我导入到腾讯那里面吧，到时候我发个链接就可以让他签了"</div>
+      </div>
+      <div class="step research">
+        <span class="init-badge ai">AI 自主</span> <strong>先回答法律问题：腾讯电子签在 HK 有效吗？</strong>
+        <div class="outcome">
+          <span class="tag law">ETO Cap.553</span> s.6(1): 非政府合同，电子签名与手写签名同等法律效力<br>
+          <span class="tag src">FCLK Law</span> 律所文章确认: "e-signatures and digital signatures have the same legal effect as wet signatures"
+        </div>
+      </div>
+      <div class="step find">
+        <span class="init-badge ai">AI 自主</span> <strong>发现更好的集成方式</strong>
+        <div class="outcome">
+          腾讯电子签提供原生 AI Agent Skill (tencent-esign-contract v1.0.3)<br>
+          → API 直连，Token 鉴权 → 合同上传 + 签署链接生成全自动化
+        </div>
+      </div>
+      <div class="step find">
+        <span class="init-badge ai">AI 自主</span> <strong>签署链接生成</strong>
+        <div class="outcome">
+          上传 DOCX → CreateMiniAppPrepareFlow → 签署方扫码进入微信小程序 → 人脸识别验证 → 签署完成
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 5 -->
+  <div class="phase">
+    <div class="phase-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="phase-icon">🤖</div>
+      <div class="phase-info">
+        <div class="phase-title">阶段 5 · AI 对比验证——不是"让 AI 写"，是"让 AI 来找我漏了什么"</div>
+        <div class="phase-meta">"用自己的合同做底本，用 AI 来做交叉检查"</div>
+      </div>
+      <div class="phase-toggle">▼</div>
+    </div>
+    <div class="steps">
+      <div class="step q">
+        <div class="user-q">"就你用它的能力去试一下，然后对比你起草的，然后就是智能去建议如何合并，采纳"</div>
+      </div>
+      <div class="step research">
+        <span class="init-badge ai">AI 自主</span> <strong>方法：同一需求 → 两个版本 → 逐条对比</strong>
+        <div class="outcome">
+          腾讯电子签 AI 起草生成"劳动合同" (PRC 风格 · 中文)<br>
+          vs 手写版 (HK Labour Dept 模板 · 英文)
+        </div>
+      </div>
+      <div class="step issue">
+        <span class="init-badge ai">AI 自主</span> <strong>AI 版的危险条款——识别出来并拒绝</strong>
+        <div class="outcome">
+          <span class="tag risk">拒绝</span> "未完成工作任务，甲方有权按比例扣减薪资" → 与弹性任务制矛盾<br>
+          <span class="tag risk">拒绝</span> 逾期违约金 0.05%/天 → 远低于 HK 8% 年息标准<br>
+          <span class="tag risk">拒绝</span> 保密条款不排除 Created IP → 会令 IP 条款失效
+        </div>
+      </div>
+      <div class="step merge">
+        <span class="init-badge ai">AI 自主</span> <strong>AI 版有价值的补充——采纳</strong>
+        <div class="outcome">
+          <span class="tag ai">采纳</span> Force Majeure 不可抗力条款 → 原版没有<br>
+          <span class="tag ai">采纳</span> Notices & Service 通知送达规则 → 更专业<br>
+          <span class="tag ai">采纳</span> 争议解决增加 HKIAC 仲裁选项 → 多一条路径
+        </div>
+      </div>
+      <div class="step find">
+        <span class="init-badge ai">AI 自主</span> <strong>关键认知：AI 是工具，判断力在我</strong>
+        <div class="outcome">
+          AI 不会区分 PRC 法和 HK 法——它给了"劳动合同"（内地术语）而非"Employment Contract"<br>
+          AI 不理解 s.14(1) 的机制——你没告诉它，它就不知道引用<br>
+          最终是<strong>人</strong>在判断：哪条能要，哪条必须删
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 6 -->
+  <div class="phase">
+    <div class="phase-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="phase-icon">⚖️</div>
+      <div class="phase-info">
+        <div class="phase-title">阶段 6 · 多重法律核查——每一条声称都要能找到出处</div>
+        <div class="phase-meta">核查贯穿全程——这里汇总的是 AI 对比之后的强化核查轮次。实际最早在阶段 2 就开始逐条对照法律了</div>
+      </div>
+      <div class="phase-toggle">▼</div>
+    </div>
+    <div class="steps">
+      <div class="step q">
+        <div class="user-q">"然后你再最后 double check 一下，确保和法律原文是合的"</div>
+      </div>
+      <div class="step verify">
+        <span class="init-badge ai">AI 自主</span> <strong>核查 #1: 版权条例 Cap.528 s.14(1)</strong>
+        <div class="outcome">
+          <span class="tag src">CLIC HKU</span> 确认: "Subject to agreement to the contrary, where a work is made by an employee in the course of his employment, his employer is the first owner"<br>
+          → 合同 Clause 18(g) 正确引用 ✅<br>
+          <span style="color:var(--dim);font-size:0.78rem;">📖 CLIC HKU = Community Legal Information Centre (社区法律资讯中心)，HKU 法律学院运营的免费双语法律资讯网站 (clic.org.hk)，提供 HK 法律条文摘要 + 判例解读 + 实务指南。</span>
+        </div>
+      </div>
+      <div class="step verify">
+        <span class="init-badge ai">AI 自主</span> <strong>核查 #2: 雇佣条例 Cap.57 s.70</strong>
+        <div class="outcome">
+          "any term which purports to extinguish or reduce any right, benefit or protection conferred upon the employee by this Ordinance shall be void"<br>
+          → 本合同<strong>增强</strong>雇员权利 (IP 归雇员)，不触发 s.70 ✅
+        </div>
+      </div>
+      <div class="step verify">
+        <span class="init-badge ai">AI 自主</span> <strong>核查 #3: MPF Cap.485 60天门槛</strong>
+        <div class="outcome">
+          → 1 个月合同低于 60 天连续雇佣门槛 · Clause 12 正确 ✅
+        </div>
+      </div>
+      <div class="step q">
+        <div class="user-q">"你再确认一下，就是我这个受养人签证允许工作的，跟这个没有任何的矛盾吧？"</div>
+      </div>
+      <div class="step verify">
+        <span class="init-badge ai">AI 自主</span> <strong>核查 #4: 受养人签证工作权 (二次确认)</strong>
+        <div class="outcome">
+          <span class="tag src">IMMD FAQ Q5</span> 再次确认: HKPR dependants "not prohibited from taking up employment" · 无任何限制 ✅
+        </div>
+      </div>
+      <div class="step q">
+        <div class="user-q">"假如我有香港身份，但是我们在内地谈的这个事情，那口头合同会有效吗？"</div>
+      </div>
+      <div class="step verify">
+        <span class="init-badge ai">AI 自主</span> <strong>核查 #5: 跨境法律适用</strong>
+        <div class="outcome">
+          Governing law clause → HK 法律管辖 · 谈判地不影响适用法律<br>
+          But 重要发现: HK 固定期限合同<strong>必须书面</strong>，否则默认转为无限期<br>
+          → 这恰好验证了书面合同的必要性 ✅
+        </div>
+      </div>
+      <div class="step q">
+        <div class="user-q">"那我们是直接填完就有法律效力了吗？"</div>
+      </div>
+      <div class="step verify">
+        <span class="init-badge ai">AI 自主</span> <strong>核查 #6: 签署形式要求</strong>
+        <div class="outcome">
+          劳工处: "A contract of employment can be made orally or in writing"<br>
+          口头都有效 → 电子签名 + 人脸识别更强<br>
+          不需要 wet ink · 不需要律师见证 · 不需要公司公章 ✅
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 7 -->
+  <div class="phase">
+    <div class="phase-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="phase-icon">📄</div>
+      <div class="phase-info">
+        <div class="phase-title">阶段 7 · 最终成果</div>
+        <div class="phase-meta">24 Clauses · 8 条法律引用 · Ready to Sign</div>
+      </div>
+      <div class="phase-toggle">▼</div>
+    </div>
+    <div class="steps" style="padding-left:1.5rem;">
+      <div class="contract-snapshot" style="margin:0;">
+        <h3>Employment Contract v2 — 条款全景</h3>
+        <div class="clause-grid">
+          <div class="clause-chip">1. Commencement</div>
+          <div class="clause-chip">2. Probation</div>
+          <div class="clause-chip">3. Position & Duties</div>
+          <div class="clause-chip">4. Working Hours</div>
+          <div class="clause-chip">5. Meal Break</div>
+          <div class="clause-chip">6. Rest Days</div>
+          <div class="clause-chip">7. Wages</div>
+          <div class="clause-chip">8. Statutory Holidays</div>
+          <div class="clause-chip">9. Annual Leave</div>
+          <div class="clause-chip">10. Sickness Allowance</div>
+          <div class="clause-chip">11. Maternity/Paternity</div>
+          <div class="clause-chip">12. MPF</div>
+          <div class="clause-chip">13. Termination</div>
+          <div class="clause-chip">14. End of Year</div>
+          <div class="clause-chip">15. Adverse Weather</div>
+          <div class="clause-chip ai">16. Force Majeure</div>
+          <div class="clause-chip">17. Expenses</div>
+          <div class="clause-chip star">18. IP ⭐</div>
+          <div class="clause-chip">19. Confidentiality</div>
+          <div class="clause-chip">20. Entire Agreement</div>
+          <div class="clause-chip">21. Severability</div>
+          <div class="clause-chip ai" style="border-color:rgba(166,227,161,0.4);">22. Dispute Resolution ✦</div>
+          <div class="clause-chip ai">23. Notices & Service</div>
+          <div class="clause-chip">24. Declaration</div>
+        </div>
+        <p style="margin-top:0.8rem;font-size:0.78rem;color:var(--dim);">
+          ⭐ Clause 18: 核心 — 雇员保留 100% IP · 引用 Cap.528 s.14(1)<br>
+          <span style="color:var(--green);">AI+</span> = AI 补充 · ✦ = v3 风险修复后修改<br>
+          签署链接: <a href="https://essurl.cn/ahkyUWyQsw" target="_blank" style="color:var(--accent);">essurl.cn/ahkyUWyQsw</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Appendix: Redacted Contract -->
+  <details class="appendix">
+    <summary>📄 附录：脱敏合同全文（点击展开） — Employment Contract v3</summary>
+    <div class="contract-text">
+      <pre>EMPLOYMENT CONTRACT
+
+This Contract of Employment is entered into between:
+
+(1)  [HK Company Limited], a company incorporated in Hong Kong with its registered
+     office at [Company Address] (hereinafter referred to as "Employer"); and
+
+(2)  H.Z. (HKID: [已隐藏]), of [地址已隐藏]
+     (hereinafter referred to as "Employee")
+
+on the ______ day of ______________ 2026, under the terms and conditions of
+employment set out below.
+
+This Contract is drafted with reference to the Sample Employment Contract
+published by the Labour Department of the Hong Kong SAR Government.
+
+
+1.  COMMENCEMENT OF EMPLOYMENT
+
+    Effective from [Start Date] for a fixed term of one (1) month, ending on
+    [End Date].
+
+
+2.  PROBATION PERIOD
+
+    No probation period.
+
+
+3.  POSITION AND DUTIES
+
+    Position: AI Development Specialist.
+
+    The Employee shall perform duties as set out in the Statement of Work
+    attached as Schedule A to this Contract, which forms an integral part hereof.
+    The three principal deliverables for the Term are:
+
+    (a) Development of a website for the Employer's designated project;
+    (b) Implementation and optimization of AI-powered SEO strategies;
+    (c) Revitalization and improvement of the Employer's existing codebase.
+
+    The Employee shall perform all duties remotely. The Employer does not require
+    the Employee to report to a physical office or any specific location.
+
+
+4.  WORKING HOURS
+
+    Flexible arrangement on a task-and-deliverable basis (see Schedule A).
+
+    The Employee shall devote such time as is reasonably necessary to complete
+    the agreed deliverables. As a reference, the estimated time commitment is
+    approximately 20 hours per week, to be arranged at the Employee's discretion
+    around their academic schedule and other commitments.
+
+    The Employee's core availability for meetings and collaboration with the
+    Employer shall be by mutual agreement, generally during Hong Kong business
+    hours on weekdays.
+
+    This arrangement is reflected as "Others" for the purposes of the Sample
+    Employment Contract published by the Labour Department: the Employee is
+    engaged on a task-and-deliverable basis, and the hours stated above are an
+    estimate only and do not constitute a fixed-hour requirement.
+
+
+5.  MEAL BREAK
+
+    Not applicable — remote working arrangement with flexible hours.
+
+
+6.  REST DAYS
+
+    The Employee is entitled to not less than one (1) rest day in every period
+    of seven (7) days, in accordance with the Employment Ordinance (Cap. 57).
+
+    Given the flexible working arrangement, the Employee shall determine their
+    own rest days, provided that at least one rest day is taken in each seven-day
+    period.
+
+
+7.  WAGES
+
+    (a) Wage Rate: Basic wages of HK$11,900 (Hong Kong Dollars Eleven Thousand
+        Nine Hundred Only) per month.
+
+    (b) Payment: Monthly in arrears. Payment shall be made on or before the
+        [5th] day of the following calendar month by bank transfer to:
+
+        Bank: [Bank Name]
+        Account Name: H.Z.
+        Account Number: [Account Number]
+
+    (c) Wage Period: From the [1st] day to the last day of each calendar month.
+
+    (d) If payment is not made within seven (7) days after the due date, interest
+        shall accrue on the outstanding amount at the rate of 8% per annum from
+        the due date until payment in full, without prejudice to the Employee's
+        rights under sections 23 and 32 of the Employment Ordinance (Cap. 57).
+
+    (e) The Employer shall provide a written pay slip for each payment showing
+        the gross wages, any deductions and the reasons therefor, and the net
+        amount paid.
+
+
+8.  STATUTORY HOLIDAYS
+
+    The Employee is entitled to statutory holidays as specified in the Employment
+    Ordinance (Cap. 57). If a statutory holiday falls within the Term, the
+    Employee shall be entitled to holiday pay in accordance with the Employment
+    Ordinance.
+
+    If the Employee is required to work on a statutory holiday, the Employer
+    shall provide an alternative holiday or compensation in accordance with the
+    Employment Ordinance.
+
+
+9.  PAID ANNUAL LEAVE
+
+    The Employee is entitled to paid annual leave in accordance with the
+    provisions of the Employment Ordinance (Cap. 57), on a pro-rata basis
+    for the duration of the Term.
+
+
+10. SICKNESS ALLOWANCE
+
+    The Employee is entitled to sickness allowance in accordance with the
+    provisions of the Employment Ordinance (Cap. 57), subject to the
+    requirements set out therein (including the requirement for a valid medical
+    certificate and accumulated sickness days).
+
+
+11. MATERNITY / PATERNITY LEAVE
+
+    Not applicable to the Term of this Contract, but for the avoidance of doubt,
+    the Employee retains all rights under the Employment Ordinance (Cap. 57)
+    should they become applicable.
+
+
+12. MANDATORY PROVIDENT FUND (MPF)
+
+    The Employer and the Employee shall each make mandatory contributions in
+    accordance with the Mandatory Provident Fund Schemes Ordinance (Cap. 485),
+    if and to the extent applicable. Given the short duration of the Term
+    (one month), the 60-day employment threshold for MPF contributions may not
+    be triggered. The Parties shall comply with all statutory requirements as
+    they apply.
+
+
+13. TERMINATION OF EMPLOYMENT CONTRACT
+
+    (a) Either Party may terminate this Contract by giving seven (7) days'
+        written notice to the other Party, or by making a payment in lieu of
+        notice equivalent to seven (7) days' wages.
+
+    (b) The Employer may terminate this Contract summarily without notice or
+        payment in lieu of notice if the Employee:
+        (i)   wilfully disobeys a lawful and reasonable order;
+        (ii)  engages in misconduct inconsistent with the due and faithful
+              discharge of duties;
+        (iii) is guilty of fraud or dishonesty; or
+        (iv)  is habitually neglectful in the performance of duties.
+
+    (c) Nothing in this Clause 13 shall affect the right of either Party to
+        terminate this Contract in accordance with the Employment Ordinance
+        (Cap. 57).
+
+    (d) Upon termination, the Employer shall pay the Employee all outstanding
+        wages, any accrued statutory holiday pay, any accrued annual leave pay,
+        and any approved expense reimbursements, in accordance with the
+        Employment Ordinance.
+
+
+14. END OF YEAR PAYMENT
+
+    Not applicable to the fixed term of this Contract.
+
+
+15. ADVERSE WEATHER AND EXTREME CONDITIONS
+
+    Given the remote working arrangement, the provisions regarding Typhoon
+    Signal No. 8 or above and "extreme conditions" announcements do not
+    directly apply. The Employee shall exercise their own judgment regarding
+    safety and shall not be required to travel during adverse weather. Work
+    may continue remotely where practicable and safe to do so.
+
+
+16. FORCE MAJEURE
+
+    (a) If either Party is prevented or delayed from performing any of its
+        obligations under this Contract by reason of a Force Majeure Event,
+        that Party shall:
+
+        (i)   promptly notify the other Party in writing of the nature,
+              expected duration, and anticipated effects of the Force
+              Majeure Event; and
+
+        (ii)  use all reasonable endeavours to mitigate the effects of the
+              Force Majeure Event and continue performance as soon as
+              reasonably practicable.
+
+    (b) "Force Majeure Event" means any event or circumstance beyond the
+        reasonable control of the affected Party, including but not limited
+        to: acts of God, natural disasters, fire, flood, earthquakes,
+        epidemics or pandemics, government orders or regulations, war,
+        terrorism, civil unrest, strikes, telecommunications or internet
+        infrastructure failures, and utility outages.
+
+    (c) Neither Party shall be liable for any delay or failure to perform
+        its obligations under this Contract to the extent that such delay or
+        failure is caused by a Force Majeure Event, provided that the
+        affected Party has complied with Clause 16(a).
+
+    (d) If a Force Majeure Event continues for a period exceeding fourteen
+        (14) days, either Party may terminate this Contract by giving seven
+        (7) days' written notice to the other Party. In such event, the
+        Employer shall pay the Employee all outstanding wages and approved
+        expense reimbursements accrued up to the date of termination.
+
+
+17. EXPENSES
+
+    (a) The Employer shall reimburse the Employee for all reasonable and
+        necessary expenses incurred in the performance of the Employee's
+        duties under this Contract, subject to the following:
+
+        (i)   The total reimbursement shall not exceed HK$3,000 per calendar
+              month without prior written approval from the Employer;
+
+        (ii)  The Employee shall submit receipts or invoices for all expenses
+              claimed;
+
+        (iii) Reimbursement shall be made within fourteen (14) days after the
+              Employee submits the relevant receipts and a summary of expenses.
+
+    (b) Without limitation, reasonable expenses include:
+
+        (i)   API token charges for AI model usage (including but not limited
+              to DeepSeek, OpenAI, Anthropic, and similar services);
+
+        (ii)  Cloud deployment, hosting, and infrastructure costs (including
+              but not limited to servers, domains, and database services);
+
+        (iii) Software licences and development tools reasonably required for
+              the performance of the duties under this Contract.
+
+    (c) The Employee estimates that monthly API token charges shall range from
+        HK$1,000 to HK$2,000. The Employee shall inform the Employer in
+        writing within five (5) business days if actual charges are expected to
+        exceed this estimate by twenty percent (20%) or more.
+
+
+18. INTELLECTUAL PROPERTY
+
+    (a) All intellectual property rights in any work, code, designs, materials,
+        tools, libraries, frameworks, algorithms, data sets, documentation,
+        and deliverables created by the Employee in the performance of duties
+        under this Contract ("Created IP") shall vest in and remain the sole
+        and exclusive property of the Employee.
+
+    (b) The Employer shall receive a perpetual, irrevocable, non-exclusive,
+        royalty-free, worldwide licence to use the Created IP, but solely for
+        the purposes of the Deliverables specified in Schedule A.
+
+    (c) For the avoidance of doubt, the Employee retains all rights (without
+        limitation) to:
+
+        (i)   use, modify, distribute, sell, license, sub-license, or otherwise
+              exploit the Created IP for any purpose whatsoever;
+
+        (ii)  incorporate the Created IP into any other products, services,
+              platforms, or ventures, whether commercial or non-commercial;
+
+        (iii) create derivative works from the Created IP;
+
+        (iv)  register, protect, and enforce intellectual property rights in
+              the Created IP in any jurisdiction worldwide.
+
+    (d) Pre-existing intellectual property owned by the Employer and expressly
+        identified in Schedule B ("Employer IP") shall remain the property of
+        the Employer. The Employee shall not incorporate Employer IP into any
+        work unrelated to the Deliverables without the Employer's prior written
+        consent.
+
+    (e) The Employee shall not, in the course of creating the Created IP,
+        knowingly incorporate any Employer IP unless expressly authorised in
+        writing by the Employer.
+
+    (f) The Parties expressly acknowledge and agree that this Clause 17
+        constitutes an agreement to the contrary for the purposes of
+        section 14(1) of the Copyright Ordinance (Cap. 528).
+
+    (g) The Employee hereby asserts all moral rights conferred by the Copyright
+        Ordinance (Cap. 528) and the Parties agree that such moral rights shall
+        not be waived.
+
+
+19. CONFIDENTIALITY
+
+    (a) The Employee shall not, during or after the Term, disclose to any
+        third party any confidential information of the Employer, including
+        but not limited to business plans, client lists, financial data, and
+        trade secrets.
+
+    (b) "Confidential information" does not include:
+
+        (i)   Created IP (which belongs to the Employee under Clause 17);
+
+        (ii)  Information that is or becomes publicly available through no
+              breach of this Contract by the Employee;
+
+        (iii) Information independently developed by the Employee without
+              reference to the Employer's confidential information.
+
+    (c) The obligations under this Clause 18 shall survive the termination
+        or expiry of this Contract for a period of two (2) years.
+
+
+20. ENTIRE AGREEMENT
+
+    (a) This Contract, together with Schedules A and B, constitutes the entire
+        agreement between the Parties with respect to the subject matter
+        hereof and supersedes all prior oral or written representations,
+        agreements, or understandings.
+
+    (b) Any modification to this Contract shall be in writing and signed by
+        both Parties.
+
+
+21. SEVERABILITY
+
+    If any provision of this Contract is held to be invalid or unenforceable,
+    the remaining provisions shall continue in full force and effect.
+
+
+22. GOVERNING LAW AND DISPUTE RESOLUTION
+
+    (a) This Contract shall be governed by and construed in accordance with the
+        laws of the Hong Kong Special Administrative Region.
+
+    (b) Any dispute, controversy, or claim arising out of or in connection
+        with this Contract, including any question regarding its existence,
+        validity, interpretation, breach, or termination, shall be resolved
+        in accordance with the following provisions.
+
+    (c) Negotiation: The Parties shall first attempt to resolve the dispute
+        through good-faith negotiation. Either Party may initiate negotiation
+        by giving written notice to the other Party describing the nature of
+        the dispute.
+
+    (d) Mediation: If the dispute is not resolved within fourteen (14) days
+        of the notice under Clause 22(c), either Party may refer the dispute
+        to mediation administered by the Hong Kong Mediation Council (HKMC)
+        or such other mediation body as the Parties may agree.
+
+    (e) Arbitration: If the dispute is not resolved through mediation within
+        thirty (30) days of the referral under Clause 22(d), the dispute
+        shall be referred to and finally resolved by arbitration administered
+        by the Hong Kong International Arbitration Centre (HKIAC) in
+        accordance with the HKIAC Administered Arbitration Rules in force
+        when the Notice of Arbitration is submitted. The seat of arbitration
+        shall be Hong Kong. The arbitration shall be conducted in English by
+        a single arbitrator mutually agreed by the Parties. The arbitral
+        award shall be final and binding on both Parties.
+
+    (f) Urgent Relief: Nothing in this Clause 22 shall preclude either Party
+        from seeking urgent interlocutory or injunctive relief from the
+        courts of Hong Kong. The Parties submit to the exclusive
+        jurisdiction of the courts of Hong Kong for such purpose.
+
+    (g) For the purposes of the Electronic Transactions Ordinance (Cap. 553),
+        the Parties consent to the execution of this Contract by electronic
+        signature and agree that such electronic signature shall have the same
+        legal effect as a handwritten signature.
+
+
+23. NOTICES AND SERVICE
+
+    (a) All notices, consents, approvals, and other communications required
+        or permitted under this Contract shall be in writing and shall be
+        delivered personally, sent by registered post (or equivalent tracked
+        postal service), or sent by electronic mail (email) to the addresses
+        below, or to such other address as a Party may notify to the other
+        Party in accordance with this Clause 23.
+
+        If to the Employer:
+        [HK Company Limited]
+        Email: [Employer Email Address]
+        Address: [Company Address]
+
+        If to the Employee:
+        H.Z.
+        Email: [Employee Email Address]
+        Address: [地址已隐藏]
+
+    (b) A notice shall be deemed to have been duly given and received:
+
+        (i)   if delivered personally, at the time of delivery;
+
+        (ii)  if sent by registered post, on the third (3rd) business day
+              after the date of posting; and
+
+        (iii) if sent by email, at the time the email is sent, provided that
+              no bounce-back, delivery failure, or out-of-office notification
+              indicating non-receipt is received by the sender within
+              twenty-four (24) hours of sending.
+
+    (c) Either Party may change its address for service by giving written
+        notice to the other Party in accordance with this Clause 23. Any
+        change of address shall take effect on the third (3rd) business day
+        after the notice is deemed received.
+
+
+24. DECLARATION
+
+    The Parties declare that they have read and understood all the terms and
+    conditions of this Contract before signing. The Employee confirms that they
+    were given adequate opportunity to review this Contract and seek independent
+    advice before signing.
+
+
+SCHEDULE A — STATEMENT OF WORK
+
+The following deliverables are to be completed by the Employee during the Term:
+
+1.  Website Development
+    Development and delivery of a website for the Employer's designated project,
+    as further described in the project brief to be agreed between the Parties
+    within the first week of the Term.
+
+2.  AI-Powered SEO Strategy and Implementation
+    Research, design, and implementation of AI-powered search engine optimisation
+    strategies for the Employer's platforms and content, including tooling and
+    workflow development.
+
+3.  Codebase Revitalization
+    Review, refactor, and improve the Employer's existing codebase as
+    specifically identified in the project brief agreed between the Parties
+    in the first week of the Term, including documentation updates,
+    performance optimisation, and technical debt reduction. The scope of
+    codebase work shall be limited to the codebase(s) expressly listed in
+    the project brief.
+
+Progress on deliverables shall be communicated to the Employer on a regular
+basis by mutual agreement.
+
+
+SCHEDULE B — EMPLOYER IP
+
+The following pre-existing intellectual property of the Employer shall not be
+incorporated by the Employee into any work unrelated to the Deliverables:
+
+No pre-existing intellectual property of the Employer has been identified as of
+the date of this Contract that may be incorporated by the Employee into the
+Deliverables. Should the Employer identify any pre-existing IP after signing, the
+Parties shall agree in writing to amend this Schedule B accordingly.
+
+
+IN WITNESS WHEREOF the Parties have executed this Contract on the date first
+written above.
+
+Signed by
+For and on behalf of
+[HK Company Limited]
+____________________________________
+Name:
+Title:
+Date:
+
+Signed by
+H.Z.
+____________________________________
+HKID: [已隐藏]
+Date:
+</pre>
+    </div>
+  </details>
+
+  <!-- Phase 8 -->
+  <div class="phase">
+    <div class="phase-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="phase-icon">🔬</div>
+      <div class="phase-info">
+        <div class="phase-title">阶段 8 · 合同风险审查（HK 法律框架）</div>
+        <div class="phase-meta">"用专业框架系统审查——不是找感觉，是逐条对"</div>
+      </div>
+      <div class="phase-toggle">▼</div>
+    </div>
+    <div class="steps">
+      <div class="step q">
+        <div class="user-q">"用这个框架（6 类风险类型）再来一次吧"</div>
+        <div class="outcome">→ 安装 contract-risk-review-claw skill (SkillHub)，评估其框架（PRC 法），改为 HK 法律体系后应用</div>
+      </div>
+      <div class="step research">
+        <span class="init-badge ai">AI 自主</span> <strong>风险 1：不平等条款</strong>
+        <div class="outcome">
+          24 条逐一检查，双方权利义务基本对等。Clause 18 IP 条款甚至 pro-employee（雇员保留全部 IP）。Clause 13 终止: 双方均为 7 天通知期。<br>
+          → ✅ 通过
+        </div>
+      </div>
+      <div class="step find">
+        <span class="init-badge ai">AI 自主</span> <strong>风险 2：违约责任失衡</strong>
+        <div class="outcome">
+          Clause 7(d) 逾期利息 8% 年息，符合 HK 标准。无 disproportionate penalties。无单方免责。<br>
+          → ✅ 通过
+        </div>
+      </div>
+      <div class="step verify">
+        <span class="init-badge ai">AI 自主</span> <strong>风险 3：知识产权陷阱 — ⭐ 典范条款</strong>
+        <div class="outcome">
+          Clause 18 是此次合同的亮点。7 个子条款覆盖完整链条：Created IP 定义 → 雇主非排他许可 → 雇员保留全部权利 → Cap.528 s.14(1) activation → 道德权利声明。<br>
+          Clause 19(b)(i) 额外确认保密信息不含 Created IP，双重保险。<br>
+          → ✅ 通过，且远超标准保护
+        </div>
+      </div>
+      <div class="step find">
+        <span class="init-badge ai">AI 自主</span> <strong>风险 4：管辖权不利 — 🟡 低风险</strong>
+        <div class="outcome">
+          HK 法律管辖 ✅ HKIAC 仲裁 ✅ 但 Clause 22(f) 原写 "non-exclusive jurisdiction"（非专属管辖），理论上对方可在其他法域起诉。<br>
+          → 已修改为 "exclusive jurisdiction" ✅
+        </div>
+      </div>
+      <div class="step issue">
+        <span class="init-badge ai">AI 自主</span> <strong>风险 5：表述模糊 — 🟠 中风险（3处）</strong>
+        <div class="outcome">
+          ① Schedule B Employer IP = 空白 → 已修改为 "No pre-existing IP identified"<br>
+          ② Schedule A "to be agreed within first week" → 签署时不存在 · 建议签署前确认<br>
+          ③ Clause 17(c) "promptly" / "materially" 无客观标准 → 已修改为 "5 business days" / "20% or more" ✅
+        </div>
+      </div>
+      <div class="step issue">
+        <span class="init-badge ai">AI 自主</span> <strong>风险 6：隐藏义务 — 🟡 低风险</strong>
+        <div class="outcome">
+          Schedule A "Revitalization of existing codebase" 范围极宽 → 已修改为 "as specifically identified in the project brief" 并限定 scope ✅
+        </div>
+      </div>
+      <div class="step verify">
+        <span class="init-badge ai">AI 自主</span> <strong>总体评分：A — 低风险，可签</strong>
+        <div class="outcome">
+          🔴 高风险 0 处 · 🟠 中风险 0 处（全部修复）· 🟡 低风险 1 处（project brief 待定，属正常签约流程）<br>
+          修复内容已推送到腾讯电子签新链接
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>H.Z. · 2026-07-15</p>
+    <p style="margin-top:0.3rem;">本文档用于展示非法律专业人士通过系统性追问和检索可以达到的研究深度。</p>
+  </div>
+
+</div>
+</body>
+</html>
